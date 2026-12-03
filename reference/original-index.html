@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clark Kent — Game Programmer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS — change these values to re-color the whole site
+   ============================================================ */
+:root{
+  --bg:        #0B0B0A;
+  --bg-alt:    #151513;
+  --ink:       #F5F4EF;
+  --muted:     #8B8A83;
+  --accent:    #8FAE78;
+  --line:      #2B2A26;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  background: radial-gradient(ellipse at 70% 0%, #161613 0%, var(--bg) 55%), var(--bg);
+  color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; }
+.label{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.wrap{ max-width:1180px; margin:0 auto; padding:0 40px; }
+
+.cross{ position:fixed; width:14px; height:14px; opacity:.5; z-index:5; pointer-events:none; }
+.cross::before,.cross::after{ content:''; position:absolute; background:var(--muted); }
+.cross::before{ width:100%; height:1px; top:50%; left:0; }
+.cross::after{ width:1px; height:100%; left:50%; top:0; }
+.cross.tr{ top:26px; right:28px; }
+.cross.br{ bottom:26px; right:28px; }
+
+/* ---------------- NAV ---------------- */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:26px 40px;
+  background:linear-gradient(var(--bg) 40%, transparent);
+}
+.logo{ font-family:'Archivo Black',sans-serif; font-size:18px; cursor:pointer; }
+nav ul{ display:flex; gap:30px; list-style:none; }
+nav a{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); opacity:.7; transition:opacity .2s; cursor:pointer; }
+nav a:hover{ opacity:1; color:var(--accent); }
+
+/* ---------------- PAGES ---------------- */
+.page{ min-height:100vh; }
+
+/* ---------------- HERO (home) ---------------- */
+.hero{ min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 40px; position:relative; }
+.hero-top{ display:flex; align-items:center; gap:10px; margin-bottom:26px; }
+.hero-top .arrow{ font-size:13px; color:var(--muted); }
+.hero-main{ display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+.hero h1{ font-family:'Archivo Black',sans-serif; font-size:clamp(56px,10.5vw,140px); line-height:.94; letter-spacing:-.01em; }
+.hero .tagline{ font-size:14px; line-height:1.7; color:var(--muted); max-width:270px; padding-bottom:12px; }
+.scroll-btn{
+  position:absolute; bottom:48px; left:50%; transform:translateX(-50%);
+  width:64px; height:64px; border:1px solid var(--line); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--ink);
+  cursor:pointer; transition:border-color .2s, transform .2s;
+}
+.scroll-btn:hover{ border-color:var(--accent); color:var(--accent); transform:translateX(-50%) translateY(4px); }
+.ticks{ position:absolute; right:56px; top:38%; display:flex; flex-direction:column; gap:8px; }
+.ticks span{ width:22px; height:2px; background:var(--line); }
+.ticks span:first-child{ background:var(--ink); width:30px; }
+
+/* ---------------- SECTIONS (home) ---------------- */
+.section{ padding:120px 0; border-top:1px solid var(--line); position:relative; }
+.section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:50px; flex-wrap:wrap; gap:12px;}
+.section-head h2{ font-family:'Archivo Black',sans-serif; font-size:clamp(30px,4vw,44px); }
+
+/* ---------------- THUMBNAIL GRID (home preview + projects page) ---------------- */
+.thumb-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+.thumb-card{ cursor:pointer; }
+.thumb-img{
+  aspect-ratio:4/3; background:var(--bg-alt); border:1px solid var(--line); border-radius:10px;
+  margin-bottom:16px; display:flex; align-items:center; justify-content:center; color:var(--muted);
+  font-size:12px; overflow:hidden; transition:border-color .2s, transform .2s;
+}
+.thumb-img img{ width:100%; height:100%; object-fit:cover; }
+.thumb-card:hover .thumb-img{ border-color:var(--accent); transform:translateY(-4px); }
+.thumb-title{ font-family:'Archivo Black',sans-serif; font-size:18px; }
+.thumb-sub{ font-size:11px; color:var(--muted); margin-top:6px; letter-spacing:.05em; }
+.thumb-viewall .thumb-img{ display:flex; align-items:center; justify-content:center; font-family:'Archivo Black',sans-serif; font-size:16px; color:var(--ink); }
+.thumb-viewall .thumb-img:hover{ border-color:var(--accent); }
+
+/* ---------------- ABOUT ---------------- */
+.about-grid{ display:grid; grid-template-columns:220px 1fr; gap:60px; }
+.about-photo{
+  width:100%; aspect-ratio:3/4; background:var(--bg-alt); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted);
+}
+.about-text p{ font-size:17px; line-height:1.75; color:#D8D6CC; margin-bottom:20px; max-width:640px; }
+.skills{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.skills span{ font-size:11px; padding:8px 14px; border:1px solid var(--line); border-radius:20px; color:var(--muted); }
+
+/* ---------------- CONTACT ---------------- */
+.contact h2{ font-family:'Archivo Black',sans-serif; font-size:clamp(34px,7vw,78px); margin-bottom:28px; }
+.contact .email{ font-size:clamp(20px,3vw,28px); color:var(--accent); display:inline-block; margin-bottom:38px; }
+.contact .email:hover{ text-decoration:underline; }
+.social-list{ display:flex; gap:24px; list-style:none; }
+.social-list a{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.social-list a:hover{ color:var(--accent); }
+
+footer{ padding:34px 40px; text-align:center; font-size:11px; letter-spacing:.05em; color:var(--muted); border-top:1px solid var(--line); }
+
+/* ---------------- PROJECTS PAGE ---------------- */
+.page-top{ padding:150px 0 120px; }
+.back-btn{
+  display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:9px 18px; cursor:pointer; margin-bottom:44px;
+  background:none;
+}
+.back-btn:hover{ color:var(--accent); border-color:var(--accent); }
+.page-title{ font-family:'Archivo Black',sans-serif; font-size:clamp(40px,7vw,84px); margin-bottom:34px; }
+.tabs{ display:flex; gap:14px; margin-bottom:50px; }
+.tab{
+  font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:11px 22px;
+  border:1px solid var(--line); background:none; color:var(--muted); cursor:pointer; border-radius:2px;
+  transition:border-color .2s, color .2s, background .2s;
+}
+.tab.active{ color:var(--ink); border-color:var(--accent); background:var(--bg-alt); }
+.tab:hover{ color:var(--ink); }
+
+/* ---------------- PROJECT DETAIL PAGE ---------------- */
+.detail-kind{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+.detail-hero{ position:relative; margin-bottom:34px; padding-top:10px; }
+.detail-hero-index{ font-size:13px; color:var(--muted); margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid var(--line); max-width:140px; }
+.detail-hero-imagewrap{ margin-left:8%; }
+.detail-image{
+  width:100%; aspect-ratio:16/8.2; background:var(--bg-alt); border:1px solid var(--line); border-radius:22px;
+  display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted); overflow:hidden;
+}
+.detail-image img{ width:100%; height:100%; object-fit:cover; }
+.detail-hero h1{
+  font-family:'Archivo Black',sans-serif; font-size:clamp(48px,10vw,130px); line-height:.9;
+  margin-top:-.32em; position:relative; z-index:2; letter-spacing:-.01em;
+}
+.detail-meta{ display:flex; gap:60px; flex-wrap:wrap; margin-bottom:48px; padding-bottom:32px; border-bottom:1px solid var(--line); }
+.detail-meta div{ font-size:12px; letter-spacing:.04em; color:var(--ink); line-height:1.6; }
+.detail-meta .sub{ color:var(--muted); }
+.detail-body{ max-width:720px; }
+.detail-body p{ font-size:16px; line-height:1.8; margin-bottom:26px; color:#D8D6CC; }
+.detail-body h4{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:36px 0 12px; }
+
+/* ---------------- DETAIL GALLERY (progress shots / videos) ---------------- */
+.gallery-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:20px; }
+.gallery-item{ }
+.gallery-media{
+  width:100%; aspect-ratio:16/10; background:var(--bg-alt); border:1px solid var(--line); border-radius:10px;
+  overflow:hidden; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px;
+}
+.gallery-media img, .gallery-media video{ width:100%; height:100%; object-fit:cover; }
+.gallery-caption{ font-size:12px; color:var(--muted); margin-top:10px; }
+@media(max-width:720px){ .gallery-grid{ grid-template-columns:1fr; } }
+
+@media(max-width:720px){
+  .about-grid{ grid-template-columns:1fr; }
+  .about-photo{ max-width:200px; }
+  .thumb-grid{ grid-template-columns:1fr; }
+  .ticks{ display:none; }
+  .hero-main{ align-items:flex-start; }
+}
+@media(prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     EVERYTHING BELOW IN <script id="site-data"> IS YOUR CONTENT.
+     Edit names, text, dates, links here. Nothing else needs to change.
+     Copy/paste a project block to add a new one. Delete a block to
+     remove a project. That's it.
+     ============================================================ -->
+<script id="site-data">
+const SITE = {
+
+  name: "Clark Kent",
+  nameLines: ["CLARK", "KENT"],
+  tagline: "Creative problem solving through systems and code — I design and build the combat, AI, and gameplay logic that make a game feel worth playing.",
+
+  about: {
+    paragraphs: [
+      "I'm a game programmer focused on combat systems, enemy AI, and the feel of a fight. I like games that reward precision and timing over button-mashing — the kind of combat you have to earn.",
+      "I work across Unreal Engine 5 and Unity, moving between design and implementation: lock-on systems, stamina-based combat loops, Behavior Trees, and Animation Blueprints. I've shipped small-team projects solo and co-developed larger ones with collaborators.",
+      "Currently building a solo AAA-quality combat vertical slice in UE5, and always looking for the next hard problem to break down."
+    ],
+    skills: ["Unreal Engine 5", "Unity", "C++", "C#", "Gameplay Ability System", "Behavior Trees", "Animation Blueprints", "Combat Design", "AI Systems"]
+  },
+
+  contact: {
+    email: "clark.kent@email.com",
+    socials: [
+      { label: "LinkedIn", url: "#" },
+      { label: "GitHub", url: "#" },
+      { label: "Itch.io", url: "#" }
+    ]
+  },
+
+  /* -------- FEATURED: pick exactly 3 project ids to show on the home page -------- */
+  featured: ["katana-combat", "the-diagnosis", "vertical-slice"],
+
+  /* ============================================================
+     PROJECT CATEGORIES
+     Each category becomes its own tab on the Projects page, in this order.
+     To add a whole new category (e.g. more non-game-dev work later):
+       1. Copy one entire { id: ..., label: ..., projects: [...] } block below
+       2. Change its id (no spaces, used internally) and label (shown on the tab)
+       3. Fill in / delete the projects inside it
+     That's it — no other code needs to change.
+     ============================================================ */
+  categories: [
+    {
+      id: "solo",
+      label: "Solo Projects",
+      projects: [
+        {
+          id: "vertical-slice",
+          title: "Combat Vertical Slice",
+          kind: "Solo Project",
+          role: "Solo Designer & Programmer",
+          year: "2026 — In Progress",
+          tags: "Unreal Engine 5.5 · Combat System · AI",
+          summary: "A 15–20 minute solo AAA-quality combat portfolio piece.",
+          overview: "A solo-built combat vertical slice: a dual-layer lock-on system targeting seven body zones, stamina-based offense/defense trade-offs, three enemy archetypes sharing a parent Blueprint, and a flanking AI system where enemies wait and reposition rather than rushing in one at a time.",
+          myRole: "Full solo build — design, programming, and AI, from GDD through implementation.",
+          tools: "Unreal Engine 5.5, Blueprints, Behavior Trees",
+          challenge: "Making multiple enemies feel like a coordinated threat instead of a queue, without the fight becoming unfair or unreadable.",
+          image: "",
+          /* Extra slots for prototype stages, tests, etc. Add as many as you want.
+             type is "image" or "video". Delete this whole array if you don't need it. */
+          gallery: [
+            { type: "image", src: "images/vertical-slice-blockout.jpg", caption: "Early grey-box blockout of the arena" },
+            { type: "image", src: "images/vertical-slice-lockon.jpg", caption: "First pass on the 7-zone lock-on UI" },
+            { type: "video", src: "images/vertical-slice-flanking-test.mp4", caption: "Enemy flanking AI test" }
+          ]
+        },
+        {
+          id: "katana-combat",
+          title: "First-Person Katana Combat",
+          kind: "Solo Project",
+          role: "Solo Programmer",
+          year: "2025",
+          tags: "Unreal Engine 5 · First-Person · Melee",
+          summary: "A true first-person katana combat system built from the ground up.",
+          overview: "A first-person melee combat system built on a modified ThirdPerson movement base, with a full viewmodel architecture — a camera-parented weapon mesh, a dedicated animation blueprint, and hand-tuned mouse-look and sensitivity to keep first-person melee readable and precise.",
+          myRole: "Solo build: viewmodel rig, animation blueprint setup, and camera/input tuning.",
+          tools: "Unreal Engine 5, Blueprints",
+          challenge: "Most first-person combat systems fight the camera. Getting katana swings to read clearly from a first-person view took a lot of iteration on weapon offset and animation timing.",
+          image: ""
+        },
+        {
+          id: "project-fukushu",
+          title: "Project Fukushu",
+          kind: "Solo Project",
+          role: "Solo Designer & Programmer",
+          year: "2024",
+          tags: "Unity 6 · Roguelite · Procedural Generation",
+          summary: "A first-person samurai roguelite with a procedurally generated castle.",
+          overview: "A first-person samurai roguelite featuring a procedurally generated castle using BSP layout generation and ScriptableObject room templates, an event-based door lock/unlock system, and an early enemy-spawning foundation built around a three-layer Director system.",
+          myRole: "Full solo build — procedural generation, systems architecture, and gameplay programming.",
+          tools: "Unity 6, C#",
+          challenge: "Keeping procedurally generated castle layouts readable and fair to navigate, rather than a maze of samey rooms.",
+          image: ""
+        }
+      ]
+    },
+    {
+      id: "collaborative",
+      label: "Collaborative Projects",
+      projects: [
+        {
+          id: "the-diagnosis",
+          title: "The Diagnosis",
+          kind: "Collaborative Project",
+          role: "Systems & Programming",
+          year: "2025 — In Progress",
+          tags: "Unity · 2.5D · Narrative Systems",
+          summary: "A desk-deduction game set in medieval Japan, in the spirit of Papers, Please.",
+          overview: "The Diagnosis is a 2.5D desk-deduction game where you play a court healer examining patients across a 20–30 in-game day structure, weighing medical truth against political safety. Co-developed with a narrative designer.",
+          myRole: "I handle the systems and programming side — the examination mechanics, day-to-day structure, and the underlying logic that connects patient cases to consequences. My collaborator leads narrative and case design.",
+          tools: "Unity, C#",
+          challenge: "Balancing a game that's mechanically about careful examination with a narrative that's about moral weight, so neither side overshadows the other.",
+          image: ""
+        },
+        {
+          id: "grand-hotel-voss",
+          title: "The Grand Hotel Voss",
+          kind: "Collaborative Project",
+          role: "Co-Designer & Programmer",
+          year: "2024",
+          tags: "Unreal Engine · Co-op Puzzle · Comedy",
+          summary: "A 2-player co-op puzzle comedy set in a haunted hotel.",
+          overview: "Two GBI agents investigate a haunted hotel run by a ghost proprietor. Built around a co-op mechanic where players depend on each other's scanner and plasma-weapon tools to solve three puzzle rooms, with a comedic tone in the spirit of The Stanley Parable.",
+          myRole: "Co-design on the core dependency mechanic and puzzle rooms, plus implementation support.",
+          tools: "Unreal Engine 5",
+          challenge: "Designing puzzles that force real coordination between two players without ever feeling like busywork for one of them.",
+          image: ""
+        }
+      ]
+    },
+    {
+      /* -------- NEW: for non-game-dev / general tech projects -------- */
+      id: "tech",
+      label: "Tech Projects",
+      projects: [
+        {
+          id: "example-tech-project",
+          title: "Example Tech Project",
+          kind: "Tech Project",
+          role: "Developer",
+          year: "2026",
+          tags: "Replace · With · Your Tags",
+          summary: "One-line summary shown on the project card.",
+          overview: "Longer description of what this project is and why you built it.",
+          myRole: "What you specifically did on this project.",
+          tools: "e.g. Python, React, etc.",
+          challenge: "The hardest problem you solved on this project.",
+          image: ""
+        }
+      ]
+    }
+  ]
+};
+</script>
+<!-- ============================================================
+     END OF EDITABLE CONTENT — nothing below this line needs editing
+     ============================================================ -->
+
+<div class="cross tr"></div>
+<div class="cross br"></div>
+
+<header>
+  <div class="logo" id="logo" onclick="goHome()">CK.</div>
+  <nav>
+    <ul>
+      <li><a onclick="goProjects()">Projects</a></li>
+      <li><a onclick="goToSection('about')">About</a></li>
+      <li><a onclick="goToSection('contact')">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- ============ PAGE 1: HOME ============ -->
+  <div class="page" id="page-home">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="label">Game Programmer</span>
+        <span class="arrow">— SCROLL ↓</span>
+      </div>
+      <div class="ticks"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="hero-main">
+        <h1 id="hero-name"></h1>
+        <p class="tagline" id="hero-tagline"></p>
+      </div>
+      <div class="scroll-btn" onclick="document.getElementById('home-projects').scrollIntoView({behavior:'smooth'})">↓</div>
+    </section>
+
+    <section class="section" id="home-projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <div class="label">Selected Work</div>
+        </div>
+        <div class="thumb-grid" id="home-projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>About</h2>
+          <div class="label">Who I Am</div>
+        </div>
+        <div class="about-grid">
+          <div class="about-photo">PHOTO</div>
+          <div class="about-text">
+            <div id="about-paragraphs"></div>
+            <div class="skills" id="about-skills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <h2>Let's build<br>something.</h2>
+        <a class="email" id="contact-email"></a>
+        <ul class="social-list" id="contact-socials"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ PAGE 2: PROJECTS (Solo / Collaborative tabs) ============ -->
+  <div class="page" id="page-projects" style="display:none">
+    <div class="wrap page-top">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <h1 class="page-title">Projects</h1>
+      <div class="tabs" id="project-tabs"></div>
+      <div class="thumb-grid" id="projects-grid"></div>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 3: PROJECT DETAIL ============ -->
+  <div class="page" id="page-detail" style="display:none">
+    <div class="wrap page-top">
+      <button class="back-btn" onclick="goProjects()">← Back to Projects</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer id="footer-text"></footer>
+
+<script>
+/* ============================================================
+   RENDER + ROUTER LOGIC — you shouldn't need to touch anything below.
+   Pages are switched with JS, in the same window, no reloads.
+   ============================================================ */
+
+const ALL_PROJECTS = SITE.categories.flatMap(cat => cat.projects.map(p => ({ ...p, _category: cat.id })));
+ALL_PROJECTS.forEach((p, i) => p._index = (i + 1).toString().padStart(2, '0'));
+const byId = id => ALL_PROJECTS.find(p => p.id === id);
+
+// ---- static content ----
+document.getElementById('hero-name').innerHTML = SITE.nameLines.join('<br>');
+document.getElementById('hero-tagline').textContent = SITE.tagline;
+document.getElementById('logo').textContent = SITE.name.split(' ').map(w=>w[0]).join('') + ".";
+document.getElementById('footer-text').textContent = "© " + new Date().getFullYear() + " " + SITE.name + " — Built with care.";
+document.getElementById('about-paragraphs').innerHTML = SITE.about.paragraphs.map(t => `<p>${t}</p>`).join('');
+document.getElementById('about-skills').innerHTML = SITE.about.skills.map(s => `<span>${s}</span>`).join('');
+document.getElementById('contact-email').textContent = SITE.contact.email;
+document.getElementById('contact-email').href = "mailto:" + SITE.contact.email;
+document.getElementById('contact-socials').innerHTML = SITE.contact.socials.map(s => `<li><a href="${s.url}" target="_blank">${s.label}</a></li>`).join('');
+
+// ---- home projects preview: 3 featured + a "view all" tile ----
+const homeGrid = document.getElementById('home-projects-grid');
+SITE.featured.forEach(id => {
+  const p = byId(id);
+  if(!p) return;
+  homeGrid.appendChild(thumbCard(p));
+});
+const viewAll = document.createElement('div');
+viewAll.className = 'thumb-card thumb-viewall';
+viewAll.onclick = goProjects;
+viewAll.innerHTML = `<div class="thumb-img">View All →</div><div class="thumb-title">All Projects</div><div class="thumb-sub">${SITE.categories.map(c=>c.label).join(' · ')}</div>`;
+homeGrid.appendChild(viewAll);
+
+function thumbCard(p){
+  const card = document.createElement('div');
+  card.className = 'thumb-card';
+  card.onclick = () => goDetail(p.id);
+  card.innerHTML = `
+    <div class="thumb-img">${p.image ? `<img src="${p.image}" alt="${p.title}">` : 'PROJECT ' + p._index}</div>
+    <div class="thumb-title">${p.title}</div>
+    <div class="thumb-sub">${p.kind}</div>
+  `;
+  return card;
+}
+
+// ---- projects page (tabs, built automatically from SITE.categories) ----
+let currentCategory = SITE.categories[0].id;
+
+function buildTabs(){
+  const tabsEl = document.getElementById('project-tabs');
+  tabsEl.innerHTML = SITE.categories.map(cat =>
+    `<button class="tab" data-cat="${cat.id}" onclick="setCategory('${cat.id}')">${cat.label}</button>`
+  ).join('');
+}
+buildTabs();
+
+function setCategory(catId){
+  currentCategory = catId;
+  document.querySelectorAll('#project-tabs .tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === catId);
+  });
+  const grid = document.getElementById('projects-grid');
+  grid.innerHTML = '';
+  const cat = SITE.categories.find(c => c.id === catId);
+  (cat ? cat.projects : []).forEach(p => grid.appendChild(thumbCard(p)));
+}
+
+// ---- project detail page ----
+function renderDetail(id){
+  const p = byId(id);
+  if(!p) return;
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-kind">${p.kind}</div>
+    <div class="detail-hero">
+      <div class="detail-hero-index">00.${p._index}</div>
+      <div class="detail-hero-imagewrap">
+        <div class="detail-image">${p.image ? `<img src="${p.image}" alt="${p.title}">` : 'PROJECT IMAGE'}</div>
+      </div>
+      <h1>${p.title}</h1>
+    </div>
+    <div class="detail-meta">
+      <div>${p.title.toUpperCase()}<br><span class="sub">${p.tags}</span></div>
+      <div>${p.role.toUpperCase()}<br><span class="sub">${p.year}</span></div>
+    </div>
+    <div class="detail-body">
+      <h4>Overview</h4><p>${p.overview}</p>
+      <h4>My Role</h4><p>${p.myRole}</p>
+      <h4>The Challenge</h4><p>${p.challenge}</p>
+      ${p.gallery && p.gallery.length ? `
+        <h4>Development Progress</h4>
+        <div class="gallery-grid">
+          ${p.gallery.map(g => `
+            <div class="gallery-item">
+              <div class="gallery-media">
+                ${g.type === 'video'
+                  ? `<video src="${g.src}" controls muted playsinline></video>`
+                  : `<img src="${g.src}" alt="${g.caption || p.title}">`}
+              </div>
+              ${g.caption ? `<div class="gallery-caption">${g.caption}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ---- simple same-window page router (no reloads, no new tabs) ----
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById('page-' + name).style.display = 'block';
+  window.scrollTo({top:0});
+}
+function goHome(){ location.hash = ''; }
+function goProjects(){ location.hash = 'projects'; }
+function goDetail(id){ location.hash = 'project/' + id; }
+function goToSection(sectionId){
+  const current = location.hash.replace('#','');
+  if(current === ''){
+    document.getElementById(sectionId).scrollIntoView({behavior:'smooth'});
+  } else {
+    location.hash = '';
+    setTimeout(() => document.getElementById(sectionId).scrollIntoView({behavior:'smooth'}), 60);
+  }
+}
+function router(){
+  const hash = location.hash.replace('#','');
+  if(hash.startsWith('project/')){
+    renderDetail(hash.split('/')[1]);
+    showPage('detail');
+  } else if(hash === 'projects'){
+    setCategory(currentCategory);
+    showPage('projects');
+  } else {
+    showPage('home');
+  }
+}
+window.addEventListener('hashchange', router);
+router();
+</script>
+
+</body>
+</html>

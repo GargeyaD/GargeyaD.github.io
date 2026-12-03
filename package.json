@@ -1,0 +1,30 @@
+{
+  "name": "portfolio-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio Studio: a visual editor + static site generator for a game-dev portfolio",
+  "scripts": {
+    "start": "node server/index.js",
+    "editor:build": "vite build",
+    "dev": "node server/index.js & vite",
+    "build": "node src/build.js",
+    "serve": "node scripts/serve.js",
+    "test": "node --test test/",
+    "demo:build": "PSE_DEMO=1 vite build",
+    "prestart": "node scripts/ensure-editor.js",
+    "test:e2e": "bash test/run-e2e.sh"
+  },
+  "dependencies": {
+    "immer": "^11.2.10",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

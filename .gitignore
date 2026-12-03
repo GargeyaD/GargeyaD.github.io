@@ -1,0 +1,8 @@
+node_modules/
+dist/
+editor/dist/
+editor/dist-demo/
+content/.backups/
+.env
+*.log
+test/out/

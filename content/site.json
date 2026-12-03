@@ -1,0 +1,466 @@
+{
+  "version": 2,
+  "meta": {
+    "lang": "en",
+    "title": "Clark Kent — Game Programmer",
+    "description": "Creative problem solving through systems and code — I design and build the combat, AI, and gameplay logic that make a game feel worth playing.",
+    "siteUrl": ""
+  },
+  "theme": {
+    "colors": {
+      "bg": "#020202",
+      "bgAlt": "#141414",
+      "bgGlow": "#0A0A0A",
+      "ink": "#FFFDD3",
+      "inkSoft": "#F5EAB6",
+      "muted": "#8E8A6E",
+      "accent": "#F5EAB6",
+      "line": "#323333"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter"
+    },
+    "extraFonts": [],
+    "customFonts": []
+  },
+  "brand": {
+    "name": "Clark Kent",
+    "initials": "CK"
+  },
+  "nav": [
+    {
+      "label": "Projects",
+      "target": {
+        "page": "projects"
+      }
+    },
+    {
+      "label": "About",
+      "target": {
+        "page": "home",
+        "section": "about"
+      }
+    },
+    {
+      "label": "Contact",
+      "target": {
+        "page": "home",
+        "section": "contact"
+      }
+    }
+  ],
+  "footer": {
+    "text": "Built with care."
+  },
+  "pages": [
+    {
+      "id": "home",
+      "kind": "page",
+      "title": "Home",
+      "slug": "",
+      "sections": [
+        {
+          "id": "custom-1",
+          "name": "Blank section",
+          "visible": true,
+          "type": "custom",
+          "props": {},
+          "children": [
+            {
+              "id": "n_hy1tdq",
+              "type": "text",
+              "props": {
+                "text": "WORKING"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hero",
+          "visible": true,
+          "type": "hero",
+          "props": {
+            "eyebrow": "Game Programmer",
+            "scrollHint": "— SCROLL ↓",
+            "nameLines": [
+              "CLARK",
+              "KENT"
+            ],
+            "tagline": "Creative problem solving through systems and code — I design and build the combat, AI, and gameplay logic that make a game feel worth playing."
+          }
+        },
+        {
+          "id": "home-projects",
+          "visible": true,
+          "type": "projectGrid",
+          "props": {
+            "heading": "Projects",
+            "label": "Selected Work",
+            "featured": [
+              "katana-combat",
+              "the-diagnosis",
+              "vertical-slice"
+            ],
+            "showViewAll": true
+          }
+        },
+        {
+          "id": "about",
+          "visible": true,
+          "type": "about",
+          "props": {
+            "heading": "About",
+            "label": "Who I Am",
+            "photo": "",
+            "photoPlaceholder": "PHOTO",
+            "paragraphs": [
+              "I'm a game programmer focused on combat systems, enemy AI, and the feel of a fight. I like games that reward precision and timing over button-mashing — the kind of combat you have to earn.",
+              "I work across Unreal Engine 5 and Unity, moving between design and implementation: lock-on systems, stamina-based combat loops, Behavior Trees, and Animation Blueprints. I've shipped small-team projects solo and co-developed larger ones with collaborators.",
+              "Currently building a solo AAA-quality combat vertical slice in UE5, and always looking for the next hard problem to break down."
+            ],
+            "skills": [
+              "Unreal Engine 5",
+              "Unity",
+              "C++",
+              "C#",
+              "Gameplay Ability System",
+              "Behavior Trees",
+              "Animation Blueprints",
+              "Combat Design",
+              "AI Systems"
+            ]
+          }
+        },
+        {
+          "id": "contact",
+          "visible": true,
+          "type": "contact",
+          "props": {
+            "heading": [
+              "Let's build",
+              "something."
+            ],
+            "email": "clark.kent@email.com",
+            "socials": [
+              {
+                "label": "LinkedIn",
+                "url": "#"
+              },
+              {
+                "label": "GitHub",
+                "url": "#"
+              },
+              {
+                "label": "Itch.io",
+                "url": "#"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "kind": "projects",
+      "title": "Projects",
+      "slug": "projects",
+      "props": {
+        "heading": "Projects"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "solo",
+      "label": "Solo Projects",
+      "projects": [
+        {
+          "id": "vertical-slice",
+          "title": "Combat Vertical Slice",
+          "kind": "Solo Project",
+          "role": "Solo Designer & Programmer",
+          "year": "2026 — In Progress",
+          "tags": [
+            "Unreal Engine 5.5",
+            "Combat System",
+            "AI"
+          ],
+          "summary": "A 15–20 minute solo AAA-quality combat portfolio piece.",
+          "tools": "Unreal Engine 5.5, Blueprints, Behavior Trees",
+          "image": "",
+          "blocks": [
+            {
+              "id": "blk-1",
+              "type": "text",
+              "heading": "Overview",
+              "text": "A solo-built combat vertical slice: a dual-layer lock-on system targeting seven body zones, stamina-based offense/defense trade-offs, three enemy archetypes sharing a parent Blueprint, and a flanking AI system where enemies wait and reposition rather than rushing in one at a time."
+            },
+            {
+              "id": "blk-2",
+              "type": "text",
+              "heading": "My Role",
+              "text": "Full solo build — design, programming, and AI, from GDD through implementation."
+            },
+            {
+              "id": "blk-3",
+              "type": "text",
+              "heading": "The Challenge",
+              "text": "Making multiple enemies feel like a coordinated threat instead of a queue, without the fight becoming unfair or unreadable."
+            },
+            {
+              "id": "blk-4",
+              "type": "gallery",
+              "heading": "Development Progress",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "images/vertical-slice-blockout.jpg",
+                  "caption": "Early grey-box blockout of the arena"
+                },
+                {
+                  "type": "image",
+                  "src": "images/vertical-slice-lockon.jpg",
+                  "caption": "First pass on the 7-zone lock-on UI"
+                },
+                {
+                  "type": "video",
+                  "src": "images/vertical-slice-flanking-test.mp4",
+                  "caption": "Enemy flanking AI test"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "katana-combat",
+          "title": "First-Person Katana Combat",
+          "kind": "Solo Project",
+          "role": "Solo Programmer",
+          "year": "2025",
+          "tags": [
+            "Unreal Engine 5",
+            "First-Person",
+            "Melee"
+          ],
+          "summary": "A true first-person katana combat system built from the ground up.",
+          "tools": "Unreal Engine 5, Blueprints",
+          "image": "",
+          "blocks": [
+            {
+              "id": "blk-1",
+              "type": "text",
+              "heading": "Overview",
+              "text": "A first-person melee combat system built on a modified ThirdPerson movement base, with a full viewmodel architecture — a camera-parented weapon mesh, a dedicated animation blueprint, and hand-tuned mouse-look and sensitivity to keep first-person melee readable and precise."
+            },
+            {
+              "id": "blk-2",
+              "type": "text",
+              "heading": "My Role",
+              "text": "Solo build: viewmodel rig, animation blueprint setup, and camera/input tuning."
+            },
+            {
+              "id": "blk-3",
+              "type": "text",
+              "heading": "The Challenge",
+              "text": "Most first-person combat systems fight the camera. Getting katana swings to read clearly from a first-person view took a lot of iteration on weapon offset and animation timing."
+            }
+          ]
+        },
+        {
+          "id": "project-fukushu",
+          "title": "Project Fukushu",
+          "kind": "Solo Project",
+          "role": "Solo Designer & Programmer",
+          "year": "2024",
+          "tags": [
+            "Unity 6",
+            "Roguelite",
+            "Procedural Generation"
+          ],
+          "summary": "A first-person samurai roguelite with a procedurally generated castle.",
+          "tools": "Unity 6, C#",
+          "image": "",
+          "blocks": [
+            {
+              "id": "blk-1",
+              "type": "text",
+              "heading": "Overview",
+              "text": "A first-person samurai roguelite featuring a procedurally generated castle using BSP layout generation and ScriptableObject room templates, an event-based door lock/unlock system, and an early enemy-spawning foundation built around a three-layer Director system."
+            },
+            {
+              "id": "blk-2",
+              "type": "text",
+              "heading": "My Role",
+              "text": "Full solo build — procedural generation, systems architecture, and gameplay programming."
+            },
+            {
+              "id": "blk-3",
+              "type": "text",
+              "heading": "The Challenge",
+              "text": "Keeping procedurally generated castle layouts readable and fair to navigate, rather than a maze of samey rooms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collaborative",
+      "label": "Collaborative Projects",
+      "projects": [
+        {
+          "id": "the-diagnosis",
+          "title": "The Diagnosis",
+          "kind": "Collaborative Project",
+          "role": "Systems & Programming",
+          "year": "2025 — In Progress",
+          "tags": [
+            "Unity",
+            "2.5D",
+            "Narrative Systems"
+          ],
+          "summary": "A desk-deduction game set in medieval Japan, in the spirit of Papers, Please.",
+          "tools": "Unity, C#",
+          "image": "",
+          "blocks": [
+            {
+              "id": "blk-1",
+              "type": "text",
+              "heading": "Overview",
+              "text": "The Diagnosis is a 2.5D desk-deduction game where you play a court healer examining patients across a 20–30 in-game day structure, weighing medical truth against political safety. Co-developed with a narrative designer."
+            },
+            {
+              "id": "blk-2",
+              "type": "text",
+              "heading": "My Role",
+              "text": "I handle the systems and programming side — the examination mechanics, day-to-day structure, and the underlying logic that connects patient cases to consequences. My collaborator leads narrative and case design."
+            },
+            {
+              "id": "blk-3",
+              "type": "text",
+              "heading": "The Challenge",
+              "text": "Balancing a game that's mechanically about careful examination with a narrative that's about moral weight, so neither side overshadows the other."
+            }
+          ]
+        },
+        {
+          "id": "grand-hotel-voss",
+          "title": "The Grand Hotel Voss",
+          "kind": "Collaborative Project",
+          "role": "Co-Designer & Programmer",
+          "year": "2024",
+          "tags": [
+            "Unreal Engine",
+            "Co-op Puzzle",
+            "Comedy"
+          ],
+          "summary": "A 2-player co-op puzzle comedy set in a haunted hotel.",
+          "tools": "Unreal Engine 5",
+          "image": "",
+          "blocks": [
+            {
+              "id": "blk-1",
+              "type": "text",
+              "heading": "Overview",
+              "text": "Two GBI agents investigate a haunted hotel run by a ghost proprietor. Built around a co-op mechanic where players depend on each other's scanner and plasma-weapon tools to solve three puzzle rooms, with a comedic tone in the spirit of The Stanley Parable."
+            },
+            {
+              "id": "blk-2",
+              "type": "text",
+              "heading": "My Role",
+              "text": "Co-design on the core dependency mechanic and puzzle rooms, plus implementation support."
+            },
+            {
+              "id": "blk-3",
+              "type": "text",
+              "heading": "The Challenge",
+              "text": "Designing puzzles that force real coordination between two players without ever feeling like busywork for one of them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "Tech Projects",
+      "projects": [
+        {
+          "id": "example-tech-project",
+          "title": "Example Tech Project",
+          "kind": "Tech Project",
+          "role": "Developer",
+          "year": "2026",
+          "tags": [
+            "Replace",
+            "With",
+            "Your Tags"
+          ],
+          "summary": "One-line summary shown on the project card.",
+          "tools": "e.g. Python, React, etc.",
+          "image": "",
+          "blocks": [
+            {
+              "id": "blk-1",
+              "type": "text",
+              "heading": "Overview",
+              "text": "Longer description of what this project is and why you built it."
+            },
+            {
+              "id": "blk-2",
+              "type": "text",
+              "heading": "My Role",
+              "text": "What you specifically did on this project."
+            },
+            {
+              "id": "blk-3",
+              "type": "text",
+              "heading": "The Challenge",
+              "text": "The hardest problem you solved on this project."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "styles": {
+    "n_hy1tdq": {
+      "base": {
+        "fontSize": "17px",
+        "lineHeight": "1.75",
+        "color": "var(--ink-soft)",
+        "maxWidth": "640px"
+      }
+    }
+  },
+  "presets": {
+    "Editorial heading": {
+      "base": {
+        "textTransform": "uppercase",
+        "fontWeight": "900",
+        "letterSpacing": "-0.05em"
+      }
+    },
+    "Outline text": {
+      "base": {
+        "color": "transparent",
+        "webkitTextStroke": "1px var(--line)"
+      }
+    },
+    "Editorial divide": {
+      "base": {
+        "borderColor": "var(--line)"
+      }
+    }
+  },
+  "animations": {},
+  "themes": [],
+  "library": {
+    "sections": []
+  },
+  "media": {},
+  "publish": {
+    "branch": "gh-pages",
+    "commitSource": true,
+    "cname": ""
+  }
+}
