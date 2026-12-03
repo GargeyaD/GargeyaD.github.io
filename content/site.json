@@ -77,6 +77,24 @@
           ]
         },
         {
+          "id": "custom-2",
+          "name": "Blank section",
+          "visible": true,
+          "type": "custom",
+          "props": {},
+          "children": [
+            {
+              "id": "n_qzeb3d",
+              "type": "button",
+              "props": {
+                "label": "Start ",
+                "href": "#",
+                "newTab": false
+              }
+            }
+          ]
+        },
+        {
           "id": "hero",
           "visible": true,
           "type": "hero",
@@ -429,6 +447,24 @@
         "lineHeight": "1.75",
         "color": "var(--ink-soft)",
         "maxWidth": "640px"
+      }
+    },
+    "n_qzeb3d": {
+      "base": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "paddingTop": "14px",
+        "paddingRight": "28px",
+        "paddingBottom": "14px",
+        "paddingLeft": "28px",
+        "backgroundColor": "var(--accent)",
+        "color": "var(--bg)",
+        "borderRadius": "999px",
+        "fontSize": "12px",
+        "letterSpacing": ".1em",
+        "textTransform": "uppercase",
+        "fontWeight": "600"
       }
     }
   },
